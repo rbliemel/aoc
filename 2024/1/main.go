@@ -9,12 +9,15 @@ import (
 	"regexp"
 	"sort"
 	"strconv"
+	"time"
 )
 
 func main() {
 	// Parse CLI Parameter -> nur Argument 1 interessiert
 	flag.Parse()
 	filename := flag.Arg(0)
+
+	start := time.Now()
 
 	fmt.Println(filename)
 	// read the file
@@ -56,8 +59,8 @@ func main() {
 		// type conversion wegen nicht int version von abs funktion definieren wollen
 		sum1 += int(math.Abs(float64(s1[i]) - float64(s2[i])))
 	}
-
-	fmt.Println("Part1:", sum1)
+	part1time := time.Since(start)
+	fmt.Println("Part1:", sum1, ", took:", part1time)
 
 	// Part2
 
@@ -69,8 +72,8 @@ func main() {
 		}
 
 	}
-
-	fmt.Println("Part2:", sum2)
+	part2time := time.Since(start)
+	fmt.Println("Part2:", sum2, ", took:", part2time)
 
 	// os.Stdout.Write(data)
 }

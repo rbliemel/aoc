@@ -19,13 +19,13 @@ func main() {
 	// read the file
 
 	file, err := os.Open(filename)
-	defer file.Close()
-
 	// Fehlerbehandlung -> nur schauen ob file da
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
+	defer file.Close()
+
 	start := time.Now()
 	parts := make(map[string]int)
 
@@ -41,6 +41,12 @@ func main() {
 			parts[line]++
 		}
 
+	}
+
+	// errorhandling
+	if err := scanner.Err(); err != nil {
+		fmt.Println("scan failed: %w", err)
+		return
 	}
 
 	//create slice with map key value pairs; use a struct

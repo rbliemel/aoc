@@ -62,7 +62,7 @@ func main() {
 		pairs = append(pairs, kv{k, v})
 	}
 
-	// sort by value
+	// sort by value and fallback to sort by key cmp function because of strings
 
 	slices.SortFunc(pairs, func(a, b kv) int {
 		if a.value != b.value {

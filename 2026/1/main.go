@@ -73,7 +73,7 @@ func main() {
 
 	prod1, prod2 := 1, 1
 
-	for i := 0; i < 3; i++ {
+	for i := range 3 {
 		j := len(pairs) - i - 1
 
 		num1, _ := strconv.Atoi(pairs[i].key)

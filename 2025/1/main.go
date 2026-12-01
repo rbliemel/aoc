@@ -4,14 +4,9 @@ import (
 	"bufio"
 	"flag"
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
-
-	//	"math"
-	"os"
-	//	"regexp"
-	//	"sort"
-	//	"strconv"
 )
 
 func main() {
@@ -22,13 +17,14 @@ func main() {
 	// read the file
 
 	file, err := os.Open(filename)
-	defer file.Close()
 
 	// Fehlerbehandlung -> nur schauen ob file da
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
+
+	defer file.Close()
 
 	var dials []int
 	// Parse Input
@@ -42,6 +38,12 @@ func main() {
 			num = num * (-1)
 		}
 		dials = append(dials, num)
+	}
+
+	// errorhandling
+	if err := scanner.Err(); err != nil {
+		fmt.Println("scan failed: %w", err)
+		return
 	}
 
 	st := 50

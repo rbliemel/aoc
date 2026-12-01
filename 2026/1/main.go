@@ -17,6 +17,7 @@ func main() {
 	filename := flag.Arg(0)
 	fmt.Println(filename)
 	// read the file
+	start := time.Now()
 
 	file, err := os.Open(filename)
 	// Fehlerbehandlung -> nur schauen ob file da
@@ -26,7 +27,6 @@ func main() {
 	}
 	defer file.Close()
 
-	start := time.Now()
 	parts := make(map[string]int)
 
 	// Parse Input

@@ -1,15 +1,11 @@
 package main
 
 import (
-	//	"bufio"
-	//	"cmp"
 	"cmp"
 	"flag"
 	"fmt"
 	"os"
-
 	"slices"
-	//	"strconv"
 	"time"
 )
 
@@ -38,20 +34,16 @@ func loop(s []WP, m map[byte]int, b byte, d int) int {
 }
 
 func main() {
-	// Parse CLI Parameter -> nur Argument 1 interessiert
 	flag.Parse()
 	filename := flag.Arg(0)
 	fmt.Println(filename)
-	// read the file
 	start := time.Now()
 
 	file, err := os.ReadFile(filename)
-	// Fehlerbehandlung -> nur schauen ob file da
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
-	// 	defer file.Close()
 
 	wp := map[byte]int{
 		114: 0,
@@ -62,7 +54,6 @@ func main() {
 		118: 5,
 	}
 
-	// Parse Input
 	data := string(file)
 
 	steps := make([]WP, 0, len(data))
@@ -72,8 +63,8 @@ func main() {
 	}
 
 	d := loop(steps, wp, 114, 0)
+
 	fmt.Println("Part1:", d, time.Since(start))
-	// sort by value - again
 
 	slices.SortFunc(steps, func(a, b WP) int {
 		if a.Value == 0 {

@@ -107,6 +107,8 @@ func main() {
 
 	fmt.Println("Part1:", len(squares), time.Since(start))
 
+	start2 := time.Now()
+
 	for p1 := range pos {
 		T := pos[p1]
 		for p2 := p1 + 1; p2 < len(pos); p2++ {
@@ -126,6 +128,6 @@ func main() {
 		}
 	}
 
-	fmt.Println("Part2:", len(rot_squares), time.Since(start))
+	fmt.Println("Part2:", len(rot_squares), time.Since(start2))
 
 }
